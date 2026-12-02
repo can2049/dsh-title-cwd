@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session title bar directory",
+    "description": "Shows the current session's project directory as grey text in the conversation title bar, inside the session-title actions band; hover the path for the full directory. Text only: the path shrinks at narrow header widths and is truncated at the start so the final directory stays visible; it is not clickable, no settings change, and no model requests are made."
+  }
+}

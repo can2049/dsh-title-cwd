@@ -1,0 +1,6 @@
+# dsh-title-cwd bundle patch: one inserted row for the package.
+# The row name matches the npm package name; the Host half is a no-op because
+# the capability lives entirely in the Client module named by the same id.
+- insert:
+    - id: title-cwd
+      name: 'dsh-title-cwd'

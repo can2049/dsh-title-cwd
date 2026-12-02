@@ -1,0 +1,47 @@
+{
+  "name": "dsh-title-cwd",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness plugin: shows the current session's project directory as grey text in the conversation title bar.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "cordis",
+    "plugin",
+    "session",
+    "cwd",
+    "workspace"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node -e \"for (const f of ['package.json', 'locale/en.json', 'locale/zh.json']) JSON.parse(require('node:fs').readFileSync(f, 'utf8'));\" && node -e \"const svg = require('node:fs').readFileSync('icon.svg', 'utf8'); if (/<script|<style|foreignObject|<text/.test(svg)) throw new Error('icon.svg contains forbidden content');\""
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
