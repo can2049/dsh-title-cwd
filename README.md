@@ -40,13 +40,25 @@ There is no configuration. Disabling or removing the bundle restores the header 
 
 ## Development
 
-No build step: `client.js` is the client bundle in the DSH ModuleLoader format.
+Written in TypeScript, built with esbuild into `lib/`:
+
+| Path | Purpose |
+|---|---|
+| `src/client.ts` | Client module: slot registration and renderer |
+| `src/index.ts` | Host half (intentionally empty) |
+| `scripts/build.mjs` | Emits `lib/index.js` (ESM) and `lib/client.js` (DSH ModuleLoader wrapper) |
+| `scripts/check.mjs` | Manifests, icon, and a loader smoke test |
 
 ```sh
-npm run check   # syntax, manifests, icon
+npm ci
+npm run build      # compile src/ to lib/
+npm run typecheck  # tsc --noEmit against the DSH client contract
+npm run check      # typecheck + build + static checks
 ```
 
-To iterate, install this directory through Plugin Manager once (it is linked, not copied). DSH republishes a changed client bundle through its HMR stat poll; refresh the page if edits do not show up.
+The client half is type-checked against the real DSH slot contract: `@deepseek-ai/dsh-client-ui-*` and `@deepseek-ai/dsh-client-store` are pinned to `0.2.2-rc.5`, the DSH version this plugin targets, so `sessionId`, `useSessions`, and the registered slot options are checked at build time. Bump those dev dependencies together with DSH.
+
+`lib/` is committed so the plugin can be installed from a checkout without building. To iterate, install this directory through Plugin Manager once (it is linked, not copied). DSH republishes a changed client bundle through its HMR stat poll; refresh the page if edits do not show up.
 
 ## License
 

@@ -12,6 +12,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # The plugin has no dependencies or build step; the check parses the
-      # modules, manifests, and icon.
+          cache: npm
+      - run: npm ci
+      # Type-checks against the pinned DSH client types, builds lib/, then
+      # validates the manifests, icon, and both bundle halves.
       - run: npm run check

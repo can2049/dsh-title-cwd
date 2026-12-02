@@ -4,14 +4,13 @@
   "description": "DeepSeek Harness plugin: shows the current session's project directory as grey text in the conversation title bar.",
   "type": "module",
   "exports": {
-    ".": "./index.js",
-    "./client": "./client.js",
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
   "files": [
-    "index.js",
-    "client.js",
+    "lib",
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
@@ -30,7 +29,21 @@
   ],
   "license": "MIT",
   "scripts": {
-    "check": "node --check index.js && node --check client.js && node -e \"for (const f of ['package.json', 'locale/en.json', 'locale/zh.json']) JSON.parse(require('node:fs').readFileSync(f, 'utf8'));\" && node -e \"const svg = require('node:fs').readFileSync('icon.svg', 'utf8'); if (/<script|<style|foreignObject|<text/.test(svg)) throw new Error('icon.svg contains forbidden content');\""
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "check": "npm run typecheck && npm run build && node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.1.0",
+    "@deepseek-ai/dsh-client-store": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-client-ui-conversation": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-client-ui-session": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-client-ui-slots": "0.2.2-rc.5",
+    "@types/react": "^19.3.3",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "typescript": "^5.9.3"
   },
   "dsh": {
     "bundle": {
